@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LAXperience | Discover Los Angeles Your Way</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                DEFAULT: "#6366f1",
+                dark: "#4f46e5",
+                light: "#e0e7ff",
+              },
+              accent: "#f97316",
+            },
+            fontFamily: {
+              display: ["Poppins", "system-ui", "sans-serif"],
+              body: ["Inter", "system-ui", "sans-serif"],
+            },
+            boxShadow: {
+              soft: "0 18px 45px rgba(15, 23, 42, 0.18)",
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Icons (Font Awesome) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Custom small tweaks -->
+    <style>
+      body {
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #0f172a 0,
+          #020617 45%,
+          #020617 100%
+        );
+      }
+
+      .glass-card {
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        background: linear-gradient(
+          135deg,
+          rgba(15, 23, 42, 0.9),
+          rgba(15, 23, 42, 0.6)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.38);
+      }
+
+      .pill-badge {
+        background: linear-gradient(
+          90deg,
+          rgba(129, 140, 248, 0.18),
+          rgba(96, 165, 250, 0.16)
+        );
+      }
+
+      .section-gradient {
+        background: radial-gradient(
+            circle at top left,
+            rgba(79, 70, 229, 0.14),
+            transparent 55%
+          ),
+          radial-gradient(
+            circle at bottom right,
+            rgba(248, 250, 252, 0.04),
+            transparent 55%
+          );
+      }
+
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #6366f1, #f97316);
+        border-radius: 999px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: #020617;
+      }
+    </style>
+  </head>
+
+  <body class="min-h-screen text-slate-100">
+    <!-- NAVBAR -->
+    <header
+      class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-xl"
+    >
+      <nav
+        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 lg:px-2"
+      >
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div
+            class="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-tr from-brand to-accent shadow-soft"
+          >
+            <span class="text-lg font-semibold tracking-tight">LX</span>
+          </div>
+          <div class="leading-tight">
+            <div class="font-display text-lg font-semibold tracking-tight">
+              LAXperience
+            </div>
+            <p class="text-xs text-slate-400">Live • Explore • Experience LA</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div
+          class="hidden items-center gap-8 text-sm font-medium text-slate-200 lg:flex"
+        >
+          <a href="#hero" class="hover:text-brand transition">Home</a>
+          <a href="#videos" class="hover:text-brand transition">Videos</a>
+          <a href="#experiences" class="hover:text-brand transition"
+            >Experiences</a
+          >
+          <a href="#about" class="hover:text-brand transition">About</a>
+          <a href="#contact" class="hover:text-brand transition">Contact</a>
+        </div>
+
+        <!-- CTAs -->
+        <div class="hidden items-center gap-3 lg:flex">
+          <a
+            href="#contact"
+            class="rounded-full border border-slate-600/70 px-4 py-2 text-xs font-medium text-slate-200 hover:border-brand hover:text-brand transition"
+          >
+            Work with us
+          </a>
+          <a
+            href="#videos"
+            class="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-xs font-semibold text-white shadow-soft hover:from-brand-dark hover:to-accent transition"
+          >
+            <i class="fa-brands fa-youtube text-sm"></i>
+            <span>Watch latest</span>
+          </a>
+        </div>
+
+        <!-- Mobile menu button -->
+        <button
+          id="mobileMenuBtn"
+          class="lg:hidden text-slate-200 focus:outline-none"
+        >
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </nav>
+
+      <!-- Mobile Nav -->
+      <div
+        id="mobileMenu"
+        class="hidden border-t border-slate-800 bg-slate-950/95 lg:hidden"
+      >
+        <div
+          class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-3 text-sm font-medium"
+        >
+          <a
+            href="#hero"
+            class="py-1 text-slate-200 hover:text-brand transition"
+            >Home</a
+          >
+          <a
+            href="#videos"
+            class="py-1 text-slate-200 hover:text-brand transition"
+            >Videos</a
+          >
+          <a
+            href="#experiences"
+            class="py-1 text-slate-200 hover:text-brand transition"
+            >Experiences</a
+          >
+          <a
+            href="#about"
+            class="py-1 text-slate-200 hover:text-brand transition"
+            >About</a
+          >
+          <a
+            href="#contact"
+            class="py-1 text-slate-200 hover:text-brand transition"
+            >Contact</a
+          >
+          <div class="mt-2 flex gap-2">
+            <a
+              href="#contact"
+              class="flex-1 rounded-full border border-slate-700 px-3 py-2 text-center text-xs"
+            >
+              Work with us
+            </a>
+            <a
+              href="#videos"
+              class="flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-3 py-2 text-xs font-semibold"
+            >
+              <i class="fa-brands fa-youtube text-sm"></i>
+              Latest
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="section-gradient">
+      <!-- HERO -->
+      <section
+        id="hero"
+        class="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-16 pt-10 lg:flex-row lg:items-center lg:pt-14"
+      >
+        <!-- Left -->
+        <div class="flex-1 space-y-6">
+          <div
+            class="inline-flex items-center gap-2 rounded-full border border-slate-700/70 bg-slate-900/70 px-3 py-1 text-[11px] text-slate-300 pill-badge"
+          >
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand/20 text-brand"
+            >
+              <i class="fa-solid fa-plane-departure text-[10px]"></i>
+            </span>
+            <span class="uppercase tracking-[0.16em]"
+              >Your local Sri Lankan guide to Los Angeles</span
+            >
+          </div>
+
+          <h1
+            class="font-display text-3xl font-semibold leading-tight text-slate-50 sm:text-4xl lg:text-5xl"
+          >
+            Discover Los Angeles
+            <span
+              class="bg-gradient-to-r from-brand via-sky-400 to-accent bg-clip-text text-transparent"
+              >the LAXperience way.</span
+            >
+          </h1>
+
+          <p
+            class="max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base"
+          >
+            Hidden food spots, scenic drives, budget‑friendly adventures, and
+            real life in LA — all through the eyes of an everyday Angeleno.
+            Follow our journeys, stories, and slow‑travel vibes across Southern
+            California.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="#videos"
+              class="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white shadow-soft transition hover:from-brand-dark hover:to-accent"
+            >
+              <i class="fa-solid fa-play text-[11px]"></i>
+              <span>Watch latest episode</span>
+            </a>
+
+            <a
+              href="#experiences"
+              class="flex items-center gap-2 rounded-full border border-slate-600/80 bg-slate-900/60 px-4 py-2.5 text-xs font-medium text-slate-200 transition hover:border-brand hover:text-brand"
+            >
+              <i class="fa-solid fa-location-dot text-xs"></i>
+              <span>Browse experiences</span>
+            </a>
+          </div>
+
+          <div
+            class="flex flex-wrap items-center gap-6 pt-3 text-xs text-slate-300"
+          >
+            <div>
+              <p class="font-semibold text-slate-100">
+                Weekend drives & night walks
+              </p>
+              <p class="text-slate-400">
+                From DTLA lights to Pacific sunsets — captured for you.
+              </p>
+            </div>
+            <div class="flex gap-6">
+              <div>
+                <p class="text-lg font-semibold text-brand">30+</p>
+                <p class="text-[11px] uppercase tracking-wide text-slate-400">
+                  Neighborhoods filmed
+                </p>
+              </div>
+              <div>
+                <p class="text-lg font-semibold text-accent">100K+</p>
+                <p class="text-[11px] uppercase tracking-wide text-slate-400">
+                  Moments to explore
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: hero visual -->
+        <div class="mt-6 flex-1 lg:mt-0">
+          <div
+            class="glass-card relative overflow-hidden rounded-3xl p-4 shadow-soft"
+          >
+            <div
+              class="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-brand/30 blur-3xl"
+            ></div>
+            <div
+              class="pointer-events-none absolute -left-10 bottom-0 h-40 w-40 rounded-full bg-accent/25 blur-3xl"
+            ></div>
+
+            <div class="relative flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.16em] text-slate-400">
+                    Featured journey
+                  </p>
+                  <p class="font-display text-sm font-semibold text-slate-50">
+                    Sunset Coastline Drive
+                  </p>
+                  <p class="text-[11px] text-slate-400">
+                    Santa Monica → Malibu PCH
+                  </p>
+                </div>
+                <div
+                  class="rounded-2xl bg-slate-900/80 px-3 py-2 text-right text-[11px]"
+                >
+                  <p class="text-slate-400">Tonight</p>
+                  <p class="font-semibold text-slate-100">Golden Hour Vibes</p>
+                </div>
+              </div>
+
+              <div
+                class="relative overflow-hidden rounded-2xl border border-slate-700/70 bg-slate-900/70"
+              >
+                <img
+                  src="https://images.pexels.com/photos/248797/pexels-photo-248797.jpeg?auto=compress&cs=tinysrgb&w=1200"
+                  alt="Los Angeles coastline at sunset"
+                  class="h-56 w-full object-cover"
+                />
+                <div
+                  class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/30 to-transparent"
+                ></div>
+
+                <div
+                  class="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-4"
+                >
+                  <div>
+                    <p
+                      class="text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300"
+                    >
+                      Episode 07
+                    </p>
+                    <p class="text-sm font-semibold text-white">
+                      Malibu Night Drive & Ocean Sounds
+                    </p>
+                    <p class="text-[11px] text-slate-300">
+                      Relaxing POV drive | No talking | 4K
+                    </p>
+                  </div>
+                  <button
+                    class="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-900 shadow-soft"
+                  >
+                    <i class="fa-solid fa-play text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 text-[11px] text-slate-300">
+                <div
+                  class="rounded-2xl border border-slate-700/70 bg-slate-900/70 px-3 py-2"
+                >
+                  <p class="text-xs font-semibold text-slate-100">
+                    City Nights
+                  </p>
+                  <p class="text-[10px] text-slate-400">
+                    Downtown, neon, and rainy drives.
+                  </p>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-700/70 bg-slate-900/70 px-3 py-2"
+                >
+                  <p class="text-xs font-semibold text-slate-100">
+                    Food Trails
+                  </p>
+                  <p class="text-[10px] text-slate-400">
+                    Sri Lankan & global flavors in LA.
+                  </p>
+                </div>
+                <div
+                  class="rounded-2xl border border-slate-700/70 bg-slate-900/70 px-3 py-2"
+                >
+                  <p class="text-xs font-semibold text-slate-100">
+                    Budget Days
+                  </p>
+                  <p class="text-[10px] text-slate-400">
+                    Enjoy LA without breaking the bank.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE EXPERIENCES -->
+      <section id="experiences" class="mx-auto max-w-6xl px-4 pb-14">
+        <div class="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-[0.18em] text-brand"
+            >
+              Signature playlists
+            </p>
+            <h2
+              class="font-display text-xl font-semibold text-slate-50 sm:text-2xl"
+            >
+              Choose your kind of LAXperience
+            </h2>
+            <p class="mt-1 text-sm text-slate-400">
+              Organize your videos into these themes later. For now, use them as
+              ideas for thumbnails and titles.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+          <!-- Card 1 -->
+          <article
+            class="glass-card group flex flex-col justify-between rounded-3xl border border-slate-800/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-brand/80"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-brand/15 px-3 py-1 text-[11px] font-medium text-brand"
+                >
+                  <i class="fa-solid fa-moon text-[10px]"></i>
+                  LA Nights
+                </span>
+                <span class="text-[11px] text-slate-400"
+                  >City & freeway POV</span
+                >
+              </div>
+              <h3 class="font-display text-sm font-semibold text-slate-50">
+                Midnight Freeway & City Light Series
+              </h3>
+              <p class="text-xs text-slate-400">
+                Relaxing night‑time drives through Downtown, Hollywood, and the
+                405 — perfect for background vibes while you study or sleep.
+              </p>
+            </div>
+            <div
+              class="mt-4 flex items-center justify-between text-[11px] text-slate-400"
+            >
+              <span>Best for: focus, chill, sleep</span>
+              <span class="group-hover:text-brand">Add videos →</span>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article
+            class="glass-card group flex flex-col justify-between rounded-3xl border border-slate-800/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-brand/80"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-[11px] font-medium text-emerald-300"
+                >
+                  <i class="fa-solid fa-tree text-[10px]"></i>
+                  Nature & Coast
+                </span>
+                <span class="text-[11px] text-slate-400"
+                  >Beach & mountains</span
+                >
+              </div>
+              <h3 class="font-display text-sm font-semibold text-slate-50">
+                Pacific Coast, Mountains & Scenic Walks
+              </h3>
+              <p class="text-xs text-slate-400">
+                Slow walks on Santa Monica Pier, Griffith Park views, Malibu
+                coastlines, and road trip style footage from your drives.
+              </p>
+            </div>
+            <div
+              class="mt-4 flex items-center justify-between text-[11px] text-slate-400"
+            >
+              <span>Best for: calm & inspiration</span>
+              <span class="group-hover:text-emerald-300">Add videos →</span>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article
+            class="glass-card group flex flex-col justify-between rounded-3xl border border-slate-800/80 p-4 shadow-soft transition hover:-translate-y-1 hover:border-brand/80"
+          >
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1 rounded-full bg-accent/20 px-3 py-1 text-[11px] font-medium text-accent"
+                >
+                  <i class="fa-solid fa-utensils text-[10px]"></i>
+                  Food Trails
+                </span>
+                <span class="text-[11px] text-slate-400">Flavors of LA</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-slate-50">
+                Sri Lankan & World Food in Los Angeles
+              </h3>
+              <p class="text-xs text-slate-400">
+                Family‑style meals at home, hidden Sri Lankan spots, street
+                food, and budget eats around the city with real‑life reviews.
+              </p>
+            </div>
+            <div
+              class="mt-4 flex items-center justify-between text-[11px] text-slate-400"
+            >
+              <span>Best for: foodies & families</span>
+              <span class="group-hover:text-accent">Add videos →</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURED CONTENT / VIDEOS PLACEHOLDER -->
+      <section id="videos" class="mx-auto max-w-6xl px-4 pb-14">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p
+              class="text-xs font-semibold uppercase tracking-[0.18em] text-brand"
+            >
+              Latest content
+            </p>
+            <h2
+              class="font-display text-xl font-semibold text-slate-50 sm:text-2xl"
+            >
+              From the LAXperience timeline
+            </h2>
+            <p class="mt-1 text-sm text-slate-400">
+              Update these cards with your real YouTube or Facebook videos —
+              just paste thumbnails and links.
+            </p>
+          </div>
+          <a
+            href="#"
+            class="text-xs font-medium text-slate-300 hover:text-brand"
+          >
+            View all videos
+            <i class="fa-solid fa-arrow-right-long text-[11px]"></i>
+          </a>
+        </div>
+
+        <div class="grid gap-5 md:grid-cols-3">
+          <!-- Video Card Template 1 -->
+          <article
+            class="glass-card flex flex-col overflow-hidden rounded-3xl border border-slate-800/80"
+          >
+            <div class="relative h-40 overflow-hidden">
+              <div
+                class="h-full w-full bg-[radial-gradient(circle_at_top,_#4f46e5,_#020617)]"
+              ></div>
+              <button
+                class="absolute inset-0 m-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-soft"
+              >
+                <i class="fa-solid fa-play text-xs"></i>
+              </button>
+            </div>
+            <div class="flex flex-1 flex-col gap-2 px-4 py-3 text-sm">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                POV Drive
+              </p>
+              <h3 class="font-medium text-slate-50">
+                Rainy Night Drive from DTLA to North Hollywood
+              </h3>
+              <p class="text-xs text-slate-400">
+                Relaxing windshield POV with city reflections, perfect for
+                background ambience.
+              </p>
+              <div
+                class="mt-auto flex items-center justify-between pt-1 text-[11px] text-slate-400"
+              >
+                <span>Length: 1h 12m</span>
+                <span>4K | No talking</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card Template 2 -->
+          <article
+            class="glass-card flex flex-col overflow-hidden rounded-3xl border border-slate-800/80"
+          >
+            <div class="relative h-40 overflow-hidden">
+              <div
+                class="h-full w-full bg-[radial-gradient(circle_at_center,_#f97316,_#020617)]"
+              ></div>
+              <button
+                class="absolute inset-0 m-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-soft"
+              >
+                <i class="fa-solid fa-play text-xs"></i>
+              </button>
+            </div>
+            <div class="flex flex-1 flex-col gap-2 px-4 py-3 text-sm">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                Food Vlog
+              </p>
+              <h3 class="font-medium text-slate-50">
+                Sri Lankan Home Dinner in Los Angeles
+              </h3>
+              <p class="text-xs text-slate-400">
+                Rice, curries, sambol, and short eats — showing real home‑style
+                cooking and family time.
+              </p>
+              <div
+                class="mt-auto flex items-center justify-between pt-1 text-[11px] text-slate-400"
+              >
+                <span>Length: 22m</span>
+                <span>Subtitles: EN</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Video Card Template 3 -->
+          <article
+            class="glass-card flex flex-col overflow-hidden rounded-3xl border border-slate-800/80"
+          >
+            <div class="relative h-40 overflow-hidden">
+              <div
+                class="h-full w-full bg-[radial-gradient(circle_at_bottom,_#22c55e,_#020617)]"
+              ></div>
+              <button
+                class="absolute inset-0 m-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-slate-900 shadow-soft"
+              >
+                <i class="fa-solid fa-play text-xs"></i>
+              </button>
+            </div>
+            <div class="flex flex-1 flex-col gap-2 px-4 py-3 text-sm">
+              <p class="text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                Walk & Talk
+              </p>
+              <h3 class="font-medium text-slate-50">
+                Evening Walk at Santa Monica Pier
+              </h3>
+              <p class="text-xs text-slate-400">
+                Ocean sounds, crowd ambience, and small reflections about life
+                in LA.
+              </p>
+              <div
+                class="mt-auto flex items-center justify-between pt-1 text-[11px] text-slate-400"
+              >
+                <span>Length: 38m</span>
+                <span>Chill & slow</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABOUT / STORY -->
+      <section id="about" class="mx-auto max-w-6xl px-4 pb-14">
+        <div class="grid gap-8 md:grid-cols-[1.2fr,0.9fr]">
+          <div class="space-y-4">
+            <p
+              class="text-xs font-semibold uppercase tracking-[0.18em] text-brand"
+            >
+              The story
+            </p>
+            <h2
+              class="font-display text-xl font-semibold text-slate-50 sm:text-2xl"
+            >
+              From Sri Lanka to Los Angeles — everyday life, no filters.
+            </h2>
+            <p class="text-sm text-slate-300">
+              LAXperience is for people who want to see the real side of Los
+              Angeles — not just Hollywood highlights. Road trips, Costco runs,
+              night shifts, freeway traffic, temple visits, quiet sunsets, and
+              simple dinners at home.
+            </p>
+            <p class="text-sm text-slate-300">
+              As a Sri Lankan living in LA, I mix both worlds: Sinhala +
+              English, city + temple, busy days + slow nights. The channel is
+              built for people who dream about LA, for Sri Lankans abroad, and
+              for anyone who finds peace in ambient videos.
+            </p>
+            <div class="grid gap-4 text-xs text-slate-200 sm:grid-cols-3">
+              <div
+                class="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3"
+              >
+                <p class="text-2xl font-semibold text-brand">4K</p>
+                <p class="text-slate-400">
+                  Long, uncut drives & walks with natural city sound.
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3"
+              >
+                <p class="text-2xl font-semibold text-accent">Real</p>
+                <p class="text-slate-400">
+                  No fake luxury — just honest, relatable everyday life.
+                </p>
+              </div>
+              <div
+                class="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-3"
+              >
+                <p class="text-2xl font-semibold text-emerald-400">Calm</p>
+                <p class="text-slate-400">
+                  Made to help you relax, focus, and feel less alone.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mini testimonial / social proof -->
+          <aside
+            class="glass-card flex flex-col justify-between rounded-3xl border border-slate-800/80 p-5 shadow-soft"
+          >
+            <div class="flex items-center gap-3">
+              <div
+                class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-brand to-accent text-lg font-semibold"
+              >
+                LX
+              </div>
+              <div>
+                <p class="text-sm font-medium text-slate-50">
+                  Why people watch
+                </p>
+                <p class="text-xs text-slate-400">
+                  Real comments you want to attract
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3 text-xs text-slate-300">
+              <p>
+                “I play your LA drives every night to fall asleep. Feels like
+                I’m on the freeway with you.”
+              </p>
+              <p>
+                “As a Sri Lankan thinking about moving to LA, these videos show
+                the real life I wanted to see.”
+              </p>
+              <p>
+                “Love how simple and honest this channel is. No flexing, just
+                vibes.”
+              </p>
+            </div>
+
+            <div
+              class="mt-4 flex flex-wrap items-center gap-3 text-xs text-slate-300"
+            >
+              <p class="flex items-center gap-2">
+                <i class="fa-brands fa-youtube text-base text-red-500"></i>
+                <span>@LAXperience</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <i class="fa-brands fa-facebook text-base text-sky-500"></i>
+                <span>LAXperience Page</span>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CONTACT / WORK WITH US -->
+      <section id="contact" class="mx-auto max-w-6xl px-4 pb-16">
+        <div
+          class="glass-card grid gap-8 rounded-3xl border border-slate-800/80 p-6 shadow-soft md:grid-cols-[1.1fr,0.9fr]"
+        >
+          <div class="space-y-4">
+            <p
+              class="text-xs font-semibold uppercase tracking-[0.18em] text-brand"
+            >
+              Collaborations & ideas
+            </p>
+            <h2
+              class="font-display text-xl font-semibold text-slate-50 sm:text-2xl"
+            >
+              Let’s create something for Los Angeles together.
+            </h2>
+            <p class="text-sm text-slate-300">
+              Want to feature your small business, neighborhood, restaurant,
+              temple, or event on LAXperience? Share a few details and we’ll get
+              back to you.
+            </p>
+
+            <form class="space-y-3 text-sm">
+              <div class="grid gap-3 md:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-xs font-medium text-slate-300"
+                    >Name</label
+                  >
+                  <input
+                    type="text"
+                    placeholder="Your name"
+                    class="w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs text-slate-100 outline-none focus:border-brand focus:ring-1 focus:ring-brand/70"
+                  />
+                </div>
+                <div>
+                  <label class="mb-1 block text-xs font-medium text-slate-300"
+                    >Email</label
+                  >
+                  <input
+                    type="email"
+                    placeholder="you@example.com"
+                    class="w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs text-slate-100 outline-none focus:border-brand focus:ring-1 focus:ring-brand/70"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-medium text-slate-300"
+                  >How can we collaborate?</label
+                >
+                <select
+                  class="w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs text-slate-100 outline-none focus:border-brand focus:ring-1 focus:ring-brand/70"
+                >
+                  <option>Feature my business</option>
+                  <option>Sponsored drive / walk</option>
+                  <option>Content collaboration</option>
+                  <option>Use your footage</option>
+                  <option>Other idea</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="mb-1 block text-xs font-medium text-slate-300"
+                  >Message</label
+                >
+                <textarea
+                  rows="3"
+                  placeholder="Tell me a bit about your idea"
+                  class="w-full rounded-xl border border-slate-700/80 bg-slate-900/70 px-3 py-2 text-xs text-slate-100 outline-none focus:border-brand focus:ring-1 focus:ring-brand/70"
+                ></textarea>
+              </div>
+
+              <button
+                type="button"
+                class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-white shadow-soft hover:from-brand-dark hover:to-accent"
+              >
+                <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                <span>Send message (static)</span>
+              </button>
+              <p class="text-[11px] text-slate-400">
+                Form is front‑end only for now. Connect it later with EmailJS, a
+                simple backend, or your CMS.
+              </p>
+            </form>
+          </div>
+
+          <div class="space-y-4 text-sm text-slate-300">
+            <div
+              class="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4"
+            >
+              <p
+                class="text-xs font-semibold uppercase tracking-[0.18em] text-slate-400"
+              >
+                Typical collabs
+              </p>
+              <ul class="mt-2 space-y-2 text-xs">
+                <li class="flex items-start gap-2">
+                  <span class="mt-[3px] text-brand"
+                    ><i class="fa-solid fa-check"></i
+                  ></span>
+                  <span
+                    >POV drive past your location with your logo and details in
+                    the video.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-[3px] text-brand"
+                    ><i class="fa-solid fa-check"></i
+                  ></span>
+                  <span
+                    >Short feature video for your restaurant, snack shop, or
+                    service.</span
+                  >
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-[3px] text-brand"
+                    ><i class="fa-solid fa-check"></i
+                  ></span>
+                  <span
+                    >Relaxing ambient video inside your space for background
+                    vibes.</span
+                  >
+                </li>
+              </ul>
+            </div>
+
+            <div
+              class="rounded-2xl border border-slate-700/80 bg-slate-900/70 p-4 text-xs"
+            >
+              <p class="mb-2 font-semibold text-slate-100">Quick contact</p>
+              <p class="flex items-center gap-2 text-slate-300">
+                <i class="fa-brands fa-facebook text-sky-500"></i>
+                <span
+                  >Facebook Page:
+                  <span class="font-medium">LAXperience</span></span
+                >
+              </p>
+              <p class="mt-1 flex items-center gap-2 text-slate-300">
+                <i class="fa-brands fa-youtube text-red-500"></i>
+                <span
+                  >YouTube: <span class="font-medium">@LAXperience</span></span
+                >
+              </p>
+              <p class="mt-3 text-[11px] text-slate-400">
+                Add your real links and email here when you are ready.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer
+      class="border-t border-slate-800/80 bg-slate-950/90 py-4 text-[11px] text-slate-400"
+    >
+      <div
+        class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row"
+      >
+        <p>© <span id="year"></span> LAXperience. Crafted in Los Angeles.</p>
+        <div class="flex items-center gap-4">
+          <a href="#hero" class="hover:text-brand">Back to top</a>
+          <div class="flex gap-3 text-base">
+            <a href="#" class="hover:text-red-500"
+              ><i class="fa-brands fa-youtube"></i
+            ></a>
+            <a href="#" class="hover:text-sky-500"
+              ><i class="fa-brands fa-facebook"></i
+            ></a>
+            <a href="#" class="hover:text-pink-400"
+              ><i class="fa-brands fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Simple JS for year + mobile nav -->
+    <script>
+      // Set current year in footer
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      // Mobile nav toggle
+      const mobileBtn = document.getElementById("mobileMenuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+      }
+    </script>
+  </body>
+</html>
